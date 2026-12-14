@@ -1,7 +1,7 @@
 using Meetups.Application.Services.Interfaces;
 using System.Security.Claims;
 
-namespace Meetups.Web.Services
+namespace Meetups.Web.Identity
 {
     internal sealed class HttpCurrentUser : ICurrentUser
     {

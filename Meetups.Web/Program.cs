@@ -6,7 +6,7 @@ using Meetups.Infrastructure.Data;
 using Meetups.Web.Extensions;
 using Meetups.Web.Middleware;
 using Meetups.Web.OpenApi;
-using Meetups.Web.Services;
+using Meetups.Web.Identity;
 using Scalar.AspNetCore;
 using Serilog;
 
