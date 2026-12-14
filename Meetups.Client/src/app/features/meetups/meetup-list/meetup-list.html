@@ -206,28 +206,30 @@
                   >
                     <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                   </a>
-                  <a
-                    class="icon-btn"
-                    [routerLink]="['/meetups', meetup.id, 'edit']"
-                    [attr.aria-label]="i18n.t('meetups.edit')"
-                    [attr.title]="i18n.t('meetups.editShort')"
-                  >
-                    <i class="bi bi-pencil" aria-hidden="true"></i>
-                  </a>
-                  <button
-                    type="button"
-                    class="icon-btn is-danger"
-                    [attr.aria-label]="i18n.t('meetups.delete')"
-                    [attr.title]="i18n.t('meetups.deleteShort')"
-                    [disabled]="deletingId() === meetup.id"
-                    (click)="remove(meetup)"
-                  >
-                    @if (deletingId() === meetup.id) {
-                      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-                    } @else {
-                      <i class="bi bi-trash3" aria-hidden="true"></i>
-                    }
-                  </button>
+                  @if (canManage(meetup)) {
+                    <a
+                      class="icon-btn"
+                      [routerLink]="['/meetups', meetup.id, 'edit']"
+                      [attr.aria-label]="i18n.t('meetups.edit')"
+                      [attr.title]="i18n.t('meetups.editShort')"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                    <button
+                      type="button"
+                      class="icon-btn is-danger"
+                      [attr.aria-label]="i18n.t('meetups.delete')"
+                      [attr.title]="i18n.t('meetups.deleteShort')"
+                      [disabled]="deletingId() === meetup.id"
+                      (click)="remove(meetup)"
+                    >
+                      @if (deletingId() === meetup.id) {
+                        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                      } @else {
+                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                      }
+                    </button>
+                  }
                 </div>
               </div>
             </article>
@@ -268,28 +270,30 @@
                 >
                   <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                 </a>
-                <a
-                  class="icon-btn"
-                  [routerLink]="['/meetups', meetup.id, 'edit']"
-                  [attr.aria-label]="i18n.t('meetups.editShort')"
-                  [attr.title]="i18n.t('meetups.editShort')"
-                >
-                  <i class="bi bi-pencil" aria-hidden="true"></i>
-                </a>
-                <button
-                  type="button"
-                  class="icon-btn is-danger"
-                  [attr.aria-label]="i18n.t('meetups.deleteShort')"
-                  [attr.title]="i18n.t('meetups.deleteShort')"
-                  [disabled]="deletingId() === meetup.id"
-                  (click)="remove(meetup)"
-                >
-                  @if (deletingId() === meetup.id) {
-                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-                  } @else {
-                    <i class="bi bi-trash3" aria-hidden="true"></i>
-                  }
-                </button>
+                @if (canManage(meetup)) {
+                  <a
+                    class="icon-btn"
+                    [routerLink]="['/meetups', meetup.id, 'edit']"
+                    [attr.aria-label]="i18n.t('meetups.editShort')"
+                    [attr.title]="i18n.t('meetups.editShort')"
+                  >
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </a>
+                  <button
+                    type="button"
+                    class="icon-btn is-danger"
+                    [attr.aria-label]="i18n.t('meetups.deleteShort')"
+                    [attr.title]="i18n.t('meetups.deleteShort')"
+                    [disabled]="deletingId() === meetup.id"
+                    (click)="remove(meetup)"
+                  >
+                    @if (deletingId() === meetup.id) {
+                      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    } @else {
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    }
+                  </button>
+                }
               </div>
             </article>
           }

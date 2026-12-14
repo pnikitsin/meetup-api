@@ -4,6 +4,7 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
+  id: string;
   username: string;
   access_token: string;
 }
@@ -21,6 +22,7 @@ export interface RegisterResponse {
 }
 
 export interface Session {
+  id: string;
   username: string;
   accessToken: string;
 }

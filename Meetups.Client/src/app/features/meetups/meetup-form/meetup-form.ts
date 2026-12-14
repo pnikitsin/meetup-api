@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { MeetupApi } from '../../../core/api/meetup-api';
 import { parseApiError } from '../../../core/api/api-error';
+import { Auth } from '../../../core/auth/auth';
 import { I18n } from '../../../core/i18n/i18n';
 import { Meetup, MeetupInput } from '../../../core/models/meetup';
 import { toApiDateTime, toDateTimeLocalValue } from '../../../core/utils/date-time';
@@ -30,6 +31,7 @@ export class MeetupForm {
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly confirmDialog = inject(ConfirmDialog);
   private readonly toasts = inject(Toasts);
+  private readonly auth = inject(Auth);
 
   readonly i18n = inject(I18n);
   readonly mode: FormMode = this.route.snapshot.data['mode'] === 'edit' ? 'edit' : 'create';
@@ -102,6 +104,12 @@ export class MeetupForm {
 
     try {
       const meetup = await firstValueFrom(this.meetupApi.getById(this.id));
+
+      if (meetup.ownerId !== this.auth.userId()) {
+        this.loadError.set(this.i18n.t('api.forbiddenMeetup'));
+        return;
+      }
+
       this.meetup.set(meetup);
       this.form.patchValue({
         name: meetup.name,

@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { MeetupApi } from '../../../core/api/meetup-api';
 import { parseApiError } from '../../../core/api/api-error';
+import { Auth } from '../../../core/auth/auth';
 import { Clock } from '../../../core/clock';
 import { I18n } from '../../../core/i18n/i18n';
 import { Meetup } from '../../../core/models/meetup';
@@ -34,6 +35,7 @@ export class MeetupDetail {
   private readonly clock = inject(Clock);
   private readonly confirmDialog = inject(ConfirmDialog);
   private readonly toasts = inject(Toasts);
+  private readonly auth = inject(Auth);
 
   readonly i18n = inject(I18n);
   readonly id = this.route.snapshot.paramMap.get('id') ?? '';
@@ -43,6 +45,8 @@ export class MeetupDetail {
   readonly notFound = signal(false);
   readonly deleting = signal(false);
   readonly meetup = signal<Meetup | null>(null);
+
+  readonly canManage = computed(() => this.meetup()?.ownerId === this.auth.userId());
 
   readonly status = computed(() => {
     const meetup = this.meetup();

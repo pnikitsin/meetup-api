@@ -88,10 +88,12 @@
         </div>
 
         <div class="hero-actions">
-          <a class="btn btn-light" [routerLink]="['/meetups', item.id, 'edit']">
-            <i class="bi bi-pencil" aria-hidden="true"></i>
-            {{ i18n.t('detail.edit') }}
-          </a>
+          @if (canManage()) {
+            <a class="btn btn-light" [routerLink]="['/meetups', item.id, 'edit']">
+              <i class="bi bi-pencil" aria-hidden="true"></i>
+              {{ i18n.t('detail.edit') }}
+            </a>
+          }
           <button type="button" class="btn btn-light" (click)="downloadCalendar()">
             <i class="bi bi-calendar-plus" aria-hidden="true"></i>
             {{ i18n.t('detail.calendar') }}
@@ -192,26 +194,30 @@
                 <i class="bi bi-share" aria-hidden="true"></i>
                 {{ i18n.t('detail.actions.share') }}
               </button>
-              <a class="btn btn-outline-secondary" [routerLink]="['/meetups', item.id, 'edit']">
-                <i class="bi bi-pencil" aria-hidden="true"></i>
-                {{ i18n.t('detail.edit') }}
-              </a>
-            </div>
-            <hr class="divider my-3" />
-            <button
-              type="button"
-              class="btn btn-outline-danger w-100"
-              [disabled]="deleting()"
-              (click)="remove()"
-            >
-              @if (deleting()) {
-                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-                {{ i18n.t('detail.actions.deleting') }}
-              } @else {
-                <i class="bi bi-trash3" aria-hidden="true"></i>
-                {{ i18n.t('detail.actions.delete') }}
+              @if (canManage()) {
+                <a class="btn btn-outline-secondary" [routerLink]="['/meetups', item.id, 'edit']">
+                  <i class="bi bi-pencil" aria-hidden="true"></i>
+                  {{ i18n.t('detail.edit') }}
+                </a>
               }
-            </button>
+            </div>
+            @if (canManage()) {
+              <hr class="divider my-3" />
+              <button
+                type="button"
+                class="btn btn-outline-danger w-100"
+                [disabled]="deleting()"
+                (click)="remove()"
+              >
+                @if (deleting()) {
+                  <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                  {{ i18n.t('detail.actions.deleting') }}
+                } @else {
+                  <i class="bi bi-trash3" aria-hidden="true"></i>
+                  {{ i18n.t('detail.actions.delete') }}
+                }
+              </button>
+            }
           </div>
         </aside>
       </div>

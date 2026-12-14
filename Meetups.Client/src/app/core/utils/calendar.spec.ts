@@ -4,6 +4,7 @@ import { buildCalendarFile } from './calendar';
 
 const meetup: Meetup = {
   id: '11111111-1111-1111-1111-111111111111',
+  ownerId: '22222222-2222-2222-2222-222222222222',
   name: 'Встреча; разработчиков, тест',
   dateAndTime: '2026-11-10T18:30:00',
   organizer: 'Анна',

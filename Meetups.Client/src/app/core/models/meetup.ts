@@ -1,5 +1,6 @@
 export interface Meetup {
   id: string;
+  ownerId: string;
   name: string;
   /** Локальное «настенное» время без timezone — так его хранит backend. */
   dateAndTime: string;
@@ -8,7 +9,7 @@ export interface Meetup {
   description: string;
 }
 
-export type MeetupInput = Omit<Meetup, 'id'>;
+export type MeetupInput = Omit<Meetup, 'id' | 'ownerId'>;
 
 export type MeetupStatusKey = 'upcoming' | 'today' | 'past';
 

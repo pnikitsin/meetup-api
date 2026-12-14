@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { MeetupApi } from '../../../core/api/meetup-api';
 import { parseApiError } from '../../../core/api/api-error';
+import { Auth } from '../../../core/auth/auth';
 import { Clock } from '../../../core/clock';
 import { I18n } from '../../../core/i18n/i18n';
 import { Meetup, MeetupStatus } from '../../../core/models/meetup';
@@ -42,6 +43,7 @@ export class MeetupList {
   private readonly destroyRef = inject(DestroyRef);
   private readonly confirmDialog = inject(ConfirmDialog);
   private readonly toasts = inject(Toasts);
+  private readonly auth = inject(Auth);
 
   readonly i18n = inject(I18n);
   readonly now = this.clock.now;
@@ -163,6 +165,10 @@ export class MeetupList {
 
   relativeOf(meetup: Meetup): string {
     return relativeLabel(meetup.dateAndTime, this.now(), this.i18n.language());
+  }
+
+  canManage(meetup: Meetup): boolean {
+    return meetup.ownerId === this.auth.userId();
   }
 
   async remove(meetup: Meetup): Promise<void> {

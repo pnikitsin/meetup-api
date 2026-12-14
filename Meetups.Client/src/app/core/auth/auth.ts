@@ -17,11 +17,14 @@ function readStoredSession(): Session | null {
     if (
       typeof parsed === 'object' &&
       parsed !== null &&
+      typeof (parsed as Session).id === 'string' &&
+      (parsed as Session).id.length > 0 &&
       typeof (parsed as Session).username === 'string' &&
       typeof (parsed as Session).accessToken === 'string' &&
       (parsed as Session).accessToken.length > 0
     ) {
       return {
+        id: (parsed as Session).id,
         username: (parsed as Session).username,
         accessToken: (parsed as Session).accessToken,
       };
@@ -39,11 +42,13 @@ export class Auth {
   private readonly sessionState = signal<Session | null>(readStoredSession());
 
   readonly session = this.sessionState.asReadonly();
+  readonly userId = computed(() => this.sessionState()?.id ?? null);
   readonly username = computed(() => this.sessionState()?.username ?? null);
   readonly isAuthenticated = computed(() => this.sessionState() !== null);
 
   establish(response: LoginResponse): void {
     const session: Session = {
+      id: response.id,
       username: response.username,
       accessToken: response.access_token,
     };

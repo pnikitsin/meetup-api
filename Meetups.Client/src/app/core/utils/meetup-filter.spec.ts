@@ -7,6 +7,7 @@ const now = new Date('2026-11-03T12:00:00');
 function meetup(overrides: Partial<Meetup> & Pick<Meetup, 'id' | 'name'>): Meetup {
   return {
     id: overrides.id,
+    ownerId: overrides.ownerId ?? 'owner-1',
     name: overrides.name,
     dateAndTime: overrides.dateAndTime ?? '2026-11-10T18:00:00',
     organizer: overrides.organizer ?? 'Анна',
