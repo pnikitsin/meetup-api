@@ -24,16 +24,18 @@ Migrations are applied on startup. UI: https://localhost:7157/scalar · OpenAPI:
 |---|---|---|
 | POST | `/api/account/register`, `/api/account/login` | anonymous |
 | GET | `/api/meetup`, `/api/meetup/{id:guid}` | JWT |
-| POST / PUT / DELETE | `/api/meetup` (`PUT ?id={id}`) | JWT |
+| POST | `/api/meetup` | JWT (owner is taken from the token) |
+| PUT / DELETE | `/api/meetup` (`PUT ?id={id}`) | JWT, owner only (otherwise `403`) |
 
-The token goes in the `Authorization: Bearer <token>` header. Errors: `{ "error": "..." }` with 400/401/404/409/500.
+The token goes in the `Authorization: Bearer <token>` header. Errors: `{ "error": "..." }` with 400/401/403/404/409/500.
 
 ## Web client
 
 `Meetups.Client` — Angular 22 SPA (standalone, zoneless, Bootstrap 5) for this API. It covers
 authentication, dashboard, meetup list with search/filters/sorting, detail page with ICS export,
 create/edit forms and delete confirmation, with RU/EN localization and a light/dark theme switch
-that is remembered between visits.
+that is remembered between visits. Edit and delete controls are shown only for meetups created by
+the signed-in user.
 
 ```powershell
 cd Meetups.Client

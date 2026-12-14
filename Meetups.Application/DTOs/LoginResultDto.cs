@@ -4,6 +4,7 @@ namespace Meetups.Application.DTOs
 {
     public class LoginResultDto
     {
+        public Guid Id { get; set; }
         public string Username { get; set; } = string.Empty;
 
         [JsonPropertyName("access_token")]

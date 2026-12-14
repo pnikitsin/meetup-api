@@ -6,6 +6,7 @@ using Meetups.Infrastructure.Data;
 using Meetups.Web.Extensions;
 using Meetups.Web.Middleware;
 using Meetups.Web.OpenApi;
+using Meetups.Web.Services;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -19,6 +20,8 @@ builder.Host.UseSerilog((context, configuration) =>
 builder.Services.AddDatabase(builder.Configuration);
 builder.Services.AddAccessToken(builder.Configuration);
 
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddTransient<IMeetupService, MeetupService>();
 builder.Services.AddTransient<IAccountService, AccountService>();

@@ -5,6 +5,7 @@ using Meetups.Application.Services.Interfaces;
 using Meetups.Domain.Entities;
 using Meetups.Domain.Interfaces;
 using Microsoft.Extensions.Configuration;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
 namespace Meetups.Application.Services.Implementations
@@ -64,7 +65,8 @@ namespace Meetups.Application.Services.Implementations
 
             var authClaims = new List<Claim>
             {
-               new Claim(ClaimTypes.Name, account.Username)
+               new Claim(ClaimTypes.Name, account.Username),
+               new Claim(JwtRegisteredClaimNames.Sub, account.Id.ToString())
             };
 
             var secretKey = _configuration.GetSection("Token:Key").Value!;
@@ -72,6 +74,7 @@ namespace Meetups.Application.Services.Implementations
 
             return new LoginResultDto
             {
+                Id = account.Id,
                 Username = account.Username,
                 AccessToken = token
             };

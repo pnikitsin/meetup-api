@@ -15,6 +15,13 @@ namespace Meetups.Infrastructure.Data.EntityConfigurations
             builder.Property(p => p.Name).HasMaxLength(64).IsRequired();
             builder.Property(p => p.Address).HasMaxLength(64).IsRequired();
             builder.Property(p => p.Description).HasMaxLength(512).IsRequired();
+
+            builder.HasOne<Account>()
+                .WithMany()
+                .HasForeignKey(p => p.OwnerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasIndex(p => p.OwnerId);
         }
     }
 }

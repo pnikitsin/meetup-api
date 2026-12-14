@@ -48,6 +48,7 @@ namespace Meetups.Web.Controllers
 
         [HttpPut]
         [ProducesResponseType(typeof(OutputMeetupDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<OutputMeetupDto>> UpdateMeetup(Guid id, InputMeetupDto inputMeetupDto, CancellationToken cancellationToken)
         {
@@ -58,6 +59,7 @@ namespace Meetups.Web.Controllers
 
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteMeetup(Guid id, CancellationToken cancellationToken)
         {

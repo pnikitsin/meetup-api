@@ -40,6 +40,9 @@ namespace Meetups.Web.Middleware
                 case AlreadyExistsException:
                     context.Response.StatusCode = (int)HttpStatusCode.Conflict;
                     break;
+                case ForbiddenException:
+                    context.Response.StatusCode = (int)HttpStatusCode.Forbidden;
+                    break;
                 default:
                     context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                     break;
